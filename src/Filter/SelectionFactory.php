@@ -25,8 +25,7 @@ final readonly class SelectionFactory
 
     public function create(int $companyId, array $query): Selection
     {
-        $periods = $this->customPeriod($query['from'] ?? null, $query['to'] ?? null);
-        $periods ??= $this->periodResolver->resolve(PeriodKey::fromRequest($query['period'] ?? null));
+        $periods = $this->customPeriod($query['from'] ?? null, $query['to'] ?? null) ?? $this->periodResolver->resolve(PeriodKey::fromRequest($query['period'] ?? null));
         $carried = ['period' => $periods->key->value];
         if (PeriodKey::Custom === $periods->key) {
             $carried['from'] = $periods->current->from->format('Y-m-d');
